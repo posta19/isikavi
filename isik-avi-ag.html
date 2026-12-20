@@ -1633,7 +1633,15 @@ E.muteBtn.addEventListener('click',()=>{
   if(cfg.muted){try{speechSynthesis.cancel();}catch(e){}}
 });
 E.endBtn.addEventListener('click',()=>{if(G.mode==='obj')hostOEnd();else hostEnd('stop');});
-addEventListener('pagehide',()=>{hostDescs.clear();targets.clear();me.descs=null;});
+function camOff(){
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  try{vid.srcObject=null;}catch(e){}
+}
+addEventListener('pagehide',()=>{hostDescs.clear();targets.clear();me.descs=null;camOff();});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){camOff();}
+  else if(G.mode!=='splash'&&!stream){setCam(facing);}
+});
 
 /* ---------- Döngü ---------- */
 let last=performance.now();
@@ -1675,4 +1683,3 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
-
